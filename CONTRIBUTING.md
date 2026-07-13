@@ -17,7 +17,7 @@ UNITY=/Applications/Unity/Hub/Editor/6000.4.7f1/Unity.app/Contents/MacOS/Unity
 ## 2. First-time setup
 
 ```sh
-git clone <repo-url> DoorwayToPlay
+git clone https://github.com/albertolicea00/DoorwayToPlay.git
 cd DoorwayToPlay
 ```
 
