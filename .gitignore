@@ -24,3 +24,6 @@
 # Test results
 *.TestResults.xml
 TestResults/
+
+# Claude Code local settings
+.claude/settings.local.json
