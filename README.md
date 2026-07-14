@@ -1,87 +1,101 @@
-# DoorwayToPlay
+# 🚪 DoorwayToPlay
 
-Walk through a 3D corridor where every door is one of your Steam games. Approach a door, press **E**, and the real game launches through Steam.
+[![Unity Version](https://img.shields.io/badge/Unity-6000.4.7f1%20(Unity%206)-blue.svg?style=for-the-badge&logo=unity)](https://unity.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg?style=for-the-badge&logo=windows)](https://partner.steamgames.com/)
+[![Style Palette](https://img.shields.io/badge/Theme-Neon%20Futuristic%20%2300E5FF-00E5FF?style=for-the-badge)](#-art--style)
 
-Built with Unity. Your Steam library is fetched live from the Steam Web API and turned into an endless futuristic hallway — one door per game, with playtime info on the HUD, neon-lit walls, and doors that swing open as your game boots.
+Walk through a 3D corridor where every door represents one of your Steam games. Approach a door, press **E**, and launch the real game directly through Steam!
 
-![Palette](https://img.shields.io/badge/style-dark%20blue%20%230A0F1F%20%2B%20neon%20cyan%20%2300E5FF-00E5FF)
+Built with Unity, **DoorwayToPlay** fetches your Steam library live from the Steam Web API and generates an endless futuristic hallway—complete with playtime stats, neon-lit walls, and door opening animations as your game boots.
 
-## Requirements
+---
 
-| What | Version / notes |
-|---|---|
-| Unity | **6000.4.7f1** (Unity 6) — other 6000.x versions will likely work |
-| Steam client | Installed and running (needed to auto-detect your account and to launch games) |
-| Steam Web API key | Free, get yours at <https://steamcommunity.com/dev/apikey> |
-| OS | Windows is the shipping target; macOS works for development |
+## ✨ Features
 
-The Steamworks.NET package is fetched automatically by the Unity Package Manager (requires `git` on your PATH).
+* 🌍 **Live Steam Integration**: Dynamically loads your owned library using the Steam Web API.
+* 🚪 **Infinite 3D Corridor Generation**: Alternates door layouts automatically with customizable spacing.
+* ⚡ **Progressive Loading & Culling**: Spawns assets across frames and deactivates distant doors to support libraries with 2,000+ games smoothly.
+* 🕹️ **Interactive Launcher**: Interact with doors using a raycast prompt system to boot games.
+* 🖥️ **Manual SteamID Fallback**: Allows typing any public SteamID64 if the Steam client isn't active on your development machine.
 
-## Quick start
+---
 
-1. **Clone and open**
+## 📋 Requirements
 
-   ```sh
-   git clone <repo-url> DoorwayToPlay
-   ```
+| Component | Specification / Notes |
+| :--- | :--- |
+| **🎮 Unity Engine** | **6000.4.7f1** (Unity 6) — other 6000.x editor builds are likely compatible. |
+| **💬 Steam Client** | Installed and active (required to auto-detect accounts and execute launches). |
+| **🔑 Steam Web API Key** | Get yours for free at [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey). |
+| **💻 Supported OS** | Windows (shipping target) & macOS (supported for development). |
 
-   Open the folder in Unity Hub with editor `6000.4.7f1`. First import downloads Steamworks.NET and compiles everything.
+*Note: The project automatically fetches the `Steamworks.NET` package dependencies using the Unity Package Manager (requires `git` installed on your system PATH).*
 
-2. **Play**
+---
 
-   Open `Assets/Scenes/MainMenu.unity` and press Play.
+## 🚀 Quick Start
 
-3. **Connect to Steam**
+### 1. Clone & Open
+```sh
+git clone https://github.com/albertolicea00/DoorwayToPlay.git
+cd DoorwayToPlay
+```
+Open the folder in **Unity Hub** using editor `6000.4.7f1`. The initial import will automatically download Steamworks.NET and compile assemblies.
 
-   - Paste your **Steam Web API key** (stored only in local PlayerPrefs — never in the project or repo).
-   - Your **SteamID64** is auto-filled if Steam is running; otherwise type it manually (find it at [steamid.io](https://steamid.io)). You can also enter any other public profile's SteamID64 to browse their library.
-   - Click **Load my Steam Library**.
+### 2. Run the Game
+Open the Main Menu scene:
+`Assets/Scenes/MainMenu.unity` and click **Play** in the editor.
 
-4. **Walk and launch**
+### 3. Connect to Steam
+* Enter your **Steam Web API key** (this is saved strictly in local player preferences and is never committed to version control).
+* If Steam is running, your **SteamID64** is auto-filled. Otherwise, enter one manually (use a public profile ID).
+* Click **Load my Steam Library**.
 
-   | Input | Action |
-   |---|---|
-   | `WASD` | Move |
-   | Mouse | Look |
-   | `E` | Open door / launch the game |
-   | `Esc` | Release mouse cursor |
+---
 
-## How it works
+## 🕹️ Controls
 
-- `LibraryFetcher` calls `IPlayerService/GetOwnedGames/v1` with `include_appinfo=1&include_played_free_games=1` and parses appid, name, and playtime.
-- `CorridorManager` builds the corridor at runtime: one door per game, doors every 5 m alternating left/right, corridor segments repeated to fit. Instantiation is spread across frames and distant doors are culled, so 2000-game libraries stay smooth.
-- Pressing `E` on a door validates ownership against the fetched library, plays the door-opening animation, shows *"Launching …"*, and opens `steam://rungameid/<appid>` — the Steam client does the actual launch.
-- Steam not running? The app still works: enter a SteamID64 manually. Games can't launch without Steam, though.
+| Key | Action |
+| :--- | :--- |
+| **`W` `A` `S` `D`** | Walk / Move around |
+| **Mouse Move** | Look around |
+| **`E`** | Interact / Open door & launch game |
+| **`Esc`** | Release cursor lock |
 
-## Error messages you may see
+---
 
-| Message | Cause |
-|---|---|
-| `Could not load Steam library.` | Network failure, bad API key, or malformed API response |
-| `No games found.` | Empty library — or the profile's game details are set to private |
-| `Unable to launch this game.` | The door's game isn't in the fetched library |
+## ⚙️ How It Works
 
-## Project layout
+1. **API Fetching**: `LibraryFetcher` performs a request to `IPlayerService/GetOwnedGames/v1` with names and playtime included.
+2. **Corridor Spawning**: `CorridorManager` generates modular segment prefabs at runtime. Spawning is split across frames (`doorsPerFrame`) and distance culling is applied automatically based on the player position.
+3. **Execution**: Interacting with a door triggers the door-swing animation, shows a *"Launching..."* message, and runs `Application.OpenURL("steam://rungameid/<appid>")` to let the Steam client handle the launch process.
+
+---
+
+## 📁 Project Layout
 
 ```
 Assets/
-  Scripts/Core/     Pure logic (API parsing, corridor math, library state) — unit tested
-  Scripts/          MonoBehaviours (player, doors, corridor, UI, Steam lifecycle)
-  Editor/           ProjectBootstrap — regenerates every scene/prefab from code
-  Scenes/           MainMenu, Corridor (generated — don't hand-edit)
-  Prefabs/          DoorPrefab, CorridorSegment (generated)
-  Tests/EditMode/   NUnit test suite
-SPEC.md             Project spec: goal, invariants, tasks, bug log
-CLAUDE.md           Instructions for AI-assisted development
-CONTRIBUTING.md     Dev setup, headless commands, workflow
+  Scripts/Core/      Pure C# core logic (API parser, layout formulas, messages) — Unit tested
+  Scripts/           Unity MonoBehaviours (Player, Corridor, Interaction, UI)
+  Editor/            Bootstrap script for scene/prefab generation
+  Scenes/            Generated scenes (MainMenu, Corridor) — Do not edit manually!
+  Prefabs/           Generated meshes and prefab objects (DoorPrefab, CorridorSegment)
+  Tests/EditMode/    NUnit test suite for Core assemblies
+SPEC.md              Detailed system specifications and invariants
+CLAUDE.md            Project architecture guide and shortcuts for developers
+CONTRIBUTING.md      Headless compilation commands and developer workflow
 ```
 
-Audio note: `AudioSource` hooks for ambient music, footsteps and door sounds are wired but ship without clips — drop your own clips onto the `AmbientAudio` object, the player's footstep source, and the door prefab.
+---
 
-## Development
+## 🎵 Audio Details
+The project includes pre-configured `AudioSource` bindings for ambient music, player footsteps, and door sounds. Audio clips are **not** bundled in the repository—simply drop your own audio assets onto the `AmbientAudio` source, the player prefab, and the door prefab to enable sound.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full developer guide: headless build/test commands, the spec-driven workflow, and how to regenerate scenes and prefabs.
+---
 
-## Roadmap ideas
-
-Sorting/filter rooms by genre or playtime, themed rooms, library statistics (total hours, never-played shelf), Steam build + store page. See `plan.md` for the original phased plan.
+## 🛠️ Development & Guidelines
+* To change scene structures or prefabs, modify `Assets/Editor/ProjectBootstrap.cs` and select **Tools ▸ DoorwayToPlay ▸ Bootstrap Project** to regenerate them.
+* For verification pipelines, testing commands, and detailed workflows, see [CONTRIBUTING.md](CONTRIBUTING.md).
+* For security guidelines, check [SECURITY.md](SECURITY.md).
