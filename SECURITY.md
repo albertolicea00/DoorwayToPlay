@@ -13,7 +13,14 @@ Only the latest version of the application is actively supported with security u
 
 We take the security of this project seriously. If you believe you have found a security vulnerability (such as exposed credentials, memory leaks, or unauthorized local system execution issues), please do not report it publicly via the issue tracker.
 
-Instead, please report security vulnerabilities by emailing the maintainers at [security@doorwaytoplay.example.com](mailto:security@doorwaytoplay.example.com).
+Instead, please report security vulnerabilities privately using the **GitHub Security Advisories** feature on this repository.
+
+To submit a private report:
+1. Go to the repository page on GitHub.
+2. Click on the **Security** tab.
+3. In the left sidebar under "Reporting", click **Advisories**.
+4. Click **Report a vulnerability** to fill out and submit the private reporting form.
+
 
 ### What to Include in a Report
 Please provide a detailed description of the vulnerability, including:
