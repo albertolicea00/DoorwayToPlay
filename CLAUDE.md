@@ -4,12 +4,9 @@ Unity 6000.4.7f1 game. Steam library rendered as 3D corridor; 1 door = 1 owned g
 
 ## Source of truth
 
-`SPEC.md` = project spec (caveman-encoded, see FORMAT rules in spec skill). Sections: §G goal, §C constraints, §I interfaces, §V invariants, §T tasks, §B bugs.
+`SPEC.md` contains the authoritative technical specification (system goals, architectural constraints, API/config schemas, and runtime invariants). All changes and implementations must strictly adhere to the constraints and invariants defined in `SPEC.md`.
 
-- ⊥ edit SPEC.md by hand — mutate only via `spec` skill (new/amend/backprop).
-- Implement via `build` skill against §T rows.
-- Drift check via `check` skill.
-- ∀ bug/test failure → backprop protocol: §B row always, §V invariant usually, test citing invariant.
+* **Verification**: Prior to merging or staging changes, run the full validation pipeline (import resources, bootstrap, and run tests) to ensure no invariants are violated.
 
 ## Architecture
 
@@ -31,16 +28,16 @@ $UNITY -quit -batchmode -nographics -projectPath . -executeMethod DoorwayToPlay.
 $UNITY -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults results.xml
 ```
 
-## Hard rules (from §V)
+## Hard rules (from Invariants)
 
-- V1: Steam Web API key ⊥ anywhere in repo — runtime UI + PlayerPrefs only. `SteamConfig.asset` = tunables only, no secrets.
-- V3: doors launch only owned appids (`GameLibrary.Owns`).
-- V4/V5/V6: exact user-facing error strings live in `Core/Messages.cs` — don't fork them.
-- V7: no full-library instantiation in one frame; progressive spawn + culling in `CorridorManager`.
-- V11: bootstrap ⊥ rely on async editor APIs completing in-pass (`ImportPackage`, `delayCall`).
+- **API Key Security**: Steam Web API key must not be hardcoded or written to serialized assets (runtime UI + PlayerPrefs only).
+- **Game Launch Verification**: Doors must only launch owned game AppIDs verified in the library payload.
+- **Unified Messages**: Exact user-facing error strings live in `Core/Messages.cs` — do not duplicate or hardcode them elsewhere.
+- **Performance**: No full-library instantiation in a single frame; use progressive spawning and distance-based culling.
+- **Bootstrap Integrity**: Editor bootstrap execution must not rely on async editor APIs completing in-pass.
 
-## Gotchas (from §B)
+## Gotchas & Regression Prevention
 
-- B1: `AssetDatabase.ImportPackage` async in batchmode → prerequisites via CLI `-importPackage` phase.
-- B2: `JsonUtility` default-constructs nested objects — absent JSON keys ≠ null objects; parser guards on `"response"` key presence.
-- `SteamApps.RunAppID` ∉ Steamworks.NET — launching = `Application.OpenURL("steam://rungameid/<appid>")`.
+- **Prerequisites**: TextMesh Pro essential resources must be present before executing the bootstrap script.
+- **JSON Parsing**: `JsonUtility` default-constructs nested objects. Verify the presence of the `"response"` root key before deserialization to avoid passing invalid empty data as valid.
+- **Launch Protocol**: Launch games using `Application.OpenURL("steam://rungameid/<appid>")` since `SteamApps.RunAppID` is not supported in this environment.
