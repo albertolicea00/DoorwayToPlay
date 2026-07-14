@@ -14,8 +14,8 @@ List any dependencies or configuration changes required for this change.
 
 ## Invariants & Specification
 
-- Does this change adhere to the project invariants defined in `SPEC.md`? Yes/No
-- If applicable, list the specific tasks (`T1`–`T12`) or bugs (`B1`–`B2`) in `SPEC.md` this PR addresses:
+- Does this change adhere to the project constraints and invariants defined in `SPEC.md`? Yes/No
+- List any specific System Invariants (e.g., Invariant 1–9) or Regression/Verification Specs this PR implements or modifies:
 
 ## How Has This Been Tested?
 
@@ -34,4 +34,5 @@ Please describe the tests that you ran to verify your changes.
 - [ ] My changes generate no new warnings or compiler errors
 - [ ] I have added tests that prove my fix is effective or that my feature works
 - [ ] New and existing unit tests pass locally with my changes
-- [ ] I have updated the `SPEC.md` tasks or bug logs accordingly
+- [ ] I have verified that no invariants in `SPEC.md` are violated
+
