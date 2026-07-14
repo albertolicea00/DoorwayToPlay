@@ -1,9 +1,9 @@
 # 🚪 DoorwayToPlay
 
-[![Unity Version](https://img.shields.io/badge/Unity-6000.4.7f1%20(Unity%206)-blue.svg?style=for-the-badge&logo=unity)](https://unity.com/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg?style=for-the-badge&logo=windows)](https://partner.steamgames.com/)
-[![Style Palette](https://img.shields.io/badge/Theme-Neon%20Futuristic%20%2300E5FF-00E5FF?style=for-the-badge)](#-art--style)
+[![Unity Version](https://img.shields.io/badge/Unity-6000.4.7f1-blue.svg)](https://unity.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg)](https://partner.steamgames.com/)
+[![Security](https://img.shields.io/badge/Security-Advisories-orange.svg)](SECURITY.md)
 
 Walk through a 3D corridor where every door represents one of your Steam games. Approach a door, press **E**, and launch the real game directly through Steam!
 
